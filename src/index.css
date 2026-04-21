@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+/* ── Theme transition layers ── */
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.layer-outDown  { animation: outDown  2s ease-in-out forwards; }
+.layer-outUp    { animation: outUp    2s ease-in-out forwards; }
+.layer-outLeft  { animation: outLeft  2s ease-in-out forwards; }
+.layer-outRight { animation: outRight 2s ease-in-out forwards; }
+.layer-inTop    { animation: inTop    2s ease-in-out forwards; }
+.layer-inBottom { animation: inBottom 2s ease-in-out forwards; }
+.layer-inLeft   { animation: inLeft   2s ease-in-out forwards; }
+.layer-inRight  { animation: inRight  2s ease-in-out forwards; }
+
+@keyframes outDown  { from { transform: translateY(0);     } to { transform: translateY(100%);  } }
+@keyframes outUp    { from { transform: translateY(0);     } to { transform: translateY(-100%); } }
+@keyframes outLeft  { from { transform: translateX(0);     } to { transform: translateX(-100%); } }
+@keyframes outRight { from { transform: translateX(0);     } to { transform: translateX(100%);  } }
+@keyframes inTop    { from { transform: translateY(-100%); } to { transform: translateY(0);     } }
+@keyframes inBottom { from { transform: translateY(100%);  } to { transform: translateY(0);     } }
+@keyframes inLeft   { from { transform: translateX(-100%); } to { transform: translateX(0);     } }
+@keyframes inRight  { from { transform: translateX(100%);  } to { transform: translateX(0);     } }
